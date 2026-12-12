@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор арабских и римских чисел</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+<main class="page-shell">
+    <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow">Java · Spring Boot · LCD1602</div>
+        <h1 id="page-title">Калькулятор арабских и римских чисел</h1>
+        <p>
+            Веб-версия учебного проекта: выполняет сложение, вычитание,
+            умножение и деление, проверяет корректность римских чисел и может
+            дублировать результат на дисплей LCD1602 при запуске на Raspberry Pi.
+        </p>
+        <div class="feature-list" aria-label="Возможности">
+            <span>Арабские числа</span>
+            <span>Римские числа I–MMMCMXCIX</span>
+            <span>Проверка ошибок</span>
+        </div>
+    </section>
+
+    <section class="workspace">
+        <article class="calculator-card" aria-labelledby="calculator-title">
+            <div class="card-header">
+                <div>
+                    <span class="section-label">Вычисление</span>
+                    <h2 id="calculator-title">Введите выражение</h2>
+                </div>
+                <span class="status-dot" aria-hidden="true"></span>
+            </div>
+
+            <form id="calculator-form" novalidate>
+                <div class="field-grid">
+                    <label class="input-field" for="num1">
+                        <span>Первое число</span>
+                        <input id="num1" name="num1" type="text" inputmode="text"
+                               placeholder="42 или XIV" autocomplete="off" required>
+                    </label>
+
+                    <fieldset class="operation-picker">
+                        <legend>Операция</legend>
+                        <label>
+                            <input type="radio" name="operation" value="+" checked>
+                            <span>+</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="operation" value="-">
+                            <span>−</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="operation" value="*">
+                            <span>×</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="operation" value="/">
+                            <span>÷</span>
+                        </label>
+                    </fieldset>
+
+                    <label class="input-field" for="num2">
+                        <span>Второе число</span>
+                        <input id="num2" name="num2" type="text" inputmode="text"
+                               placeholder="8 или VIII" autocomplete="off" required>
+                    </label>
+                </div>
+
+                <button class="calculate-button" type="submit">
+                    <span>Вычислить</span>
+                    <span class="button-arrow" aria-hidden="true">→</span>
+                </button>
+            </form>
+
+            <div class="result-panel" aria-live="polite">
+                <span class="section-label">Результат</span>
+                <strong id="result-value">—</strong>
+                <p id="result-expression">Здесь появится вычисленное выражение</p>
+            </div>
+
+            <p id="error-message" class="error-message" role="alert" hidden></p>
+        </article>
+
+        <aside class="side-panel" aria-labelledby="examples-title">
+            <section class="examples-card">
+                <span class="section-label">Примеры</span>
+                <h2 id="examples-title">Попробуйте готовые выражения</h2>
+                <div class="example-buttons">
+                    <button type="button" data-example="42|+|8">42 + 8</button>
+                    <button type="button" data-example="XIV|+|V">XIV + V</button>
+                    <button type="button" data-example="MCMXCIV|-|CDXLIV">MCMXCIV − CDXLIV</button>
+                    <button type="button" data-example="144|/|12">144 ÷ 12</button>
+                </div>
+            </section>
+
+            <section class="history-card" aria-labelledby="history-title">
+                <div class="history-header">
+                    <div>
+                        <span class="section-label">Журнал</span>
+                        <h2 id="history-title">Последние вычисления</h2>
+                    </div>
+                    <button id="clear-history" type="button">Очистить</button>
+                </div>
+                <ol id="history-list" class="history-list">
+                    <li class="empty-history">История пока пуста</li>
+                </ol>
+            </section>
+        </aside>
+    </section>
+</main>
+</body>
+</html>
