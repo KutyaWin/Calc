@@ -1,5 +1,6 @@
 package com.example.calculator.display;
 
+import com.pi4j.io.gpio.GpioFactory;
 import com.pi4j.wiringpi.Lcd;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -13,6 +14,7 @@ public class Lcd1602ResultDisplay implements ResultDisplay {
     public Lcd1602ResultDisplay(int rsPin, int enablePin, int data4Pin, int data5Pin, int data6Pin, int data7Pin) {
         int handle = -1;
         try {
+            GpioFactory.getInstance();
             handle = Lcd.lcdInit(2, 16, 4,
                     rsPin,
                     enablePin,
