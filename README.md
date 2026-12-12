@@ -57,7 +57,9 @@ PORT=8080 ./mvnw spring-boot:run
 
 ## Сборка и тесты
 
-Запуск всех автоматических тестов:
+При каждом push и pull request GitHub Actions запускает сборку и тесты через `.github/workflows/ci.yml`.
+
+Запуск всех автоматических тестов локально:
 
 ```bash
 ./mvnw test
