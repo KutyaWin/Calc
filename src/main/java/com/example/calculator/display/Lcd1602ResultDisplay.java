@@ -36,7 +36,7 @@ public class Lcd1602ResultDisplay implements ResultDisplay {
     }
 
     @Override
-    public void display(String text) {
+    public synchronized void display(String text) {
         if (lcdHandle == -1) {
             return;
         }
