@@ -35,7 +35,7 @@ public class CalculatorController {
 
     private CalculationResult calculateInternal(String num1, String operation, String num2) {
         CalculationResult calculation = calculatorService.calculate(num1, operation, num2);
-        resultDisplay.display(calculation.expression() + " = " + calculation.result());
+        resultDisplay.display(calculation.result());
         return calculation;
     }
 }
