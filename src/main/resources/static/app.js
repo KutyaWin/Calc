@@ -72,11 +72,25 @@ clearHistoryButton.addEventListener('click', () => {
     renderHistory();
 });
 
+window.addEventListener('storage', (event) => {
+    if (event.key === storageKey) {
+        history = loadHistory();
+        renderHistory();
+    }
+});
+
 function addHistoryItem(calculation) {
-    history.unshift(calculation);
-    history = history.slice(0, 6);
+    const savedHistory = loadHistory();
+    history = [
+        calculation,
+        ...savedHistory.filter((item) => !isSameCalculation(item, calculation))
+    ].slice(0, 6);
     saveHistory();
     renderHistory();
+}
+
+function isSameCalculation(left, right) {
+    return left.expression === right.expression && left.result === right.result;
 }
 
 function renderHistory() {
