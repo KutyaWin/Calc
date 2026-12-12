@@ -64,6 +64,16 @@ class CalculatorControllerTest {
     }
 
     @Test
+    void returnsPlainTextSuccessResponseForLegacyCalculationError() throws Exception {
+        mockMvc.perform(get("/calculate")
+                        .param("num1", "X")
+                        .param("op", "+")
+                        .param("num2", "2"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Ошибка: Нельзя использовать арабские и римские числа")));
+    }
+
+    @Test
     void servesWebInterface() throws Exception {
         mockMvc.perform(get("/"))
                 .andExpect(status().isOk())

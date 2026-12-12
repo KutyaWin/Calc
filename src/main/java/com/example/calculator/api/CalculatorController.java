@@ -2,6 +2,7 @@ package com.example.calculator.api;
 
 import com.example.calculator.display.ResultDisplay;
 import com.example.calculator.model.CalculationResult;
+import com.example.calculator.service.CalculatorException;
 import com.example.calculator.service.CalculatorService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -29,8 +30,12 @@ public class CalculatorController {
     public String calculateLegacy(@RequestParam String num1,
                                   @RequestParam String op,
                                   @RequestParam String num2) {
-        CalculationResult calculation = calculateInternal(num1, op, num2);
-        return "Результат: " + calculation.result();
+        try {
+            CalculationResult calculation = calculateInternal(num1, op, num2);
+            return "Результат: " + calculation.result();
+        } catch (CalculatorException exception) {
+            return "Ошибка: " + exception.getMessage();
+        }
     }
 
     private CalculationResult calculateInternal(String num1, String operation, String num2) {
