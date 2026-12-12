@@ -24,3 +24,6 @@ jobs:
 
       - name: Run tests and build
         run: ./mvnw clean verify
+
+      - name: Check frontend JavaScript syntax
+        run: node --check src/main/resources/static/app.js

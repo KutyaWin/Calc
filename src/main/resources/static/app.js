@@ -42,12 +42,14 @@ form.addEventListener('submit', async (event) => {
         }
 
         resultValue.textContent = body.result;
-        resultExpression.textContent = `${body.expression} = ${body.result}`;
+        resultExpression.textContent = `${formatExpressionForDisplay(body.expression)} = ${body.result}`;
         addHistoryItem(body);
     } catch (error) {
         resultValue.textContent = '—';
         resultExpression.textContent = 'Проверьте введенные данные и попробуйте снова';
-        showError(error.message || 'Сервер недоступен');
+        showError(error instanceof TypeError
+            ? 'Сервер недоступен. Проверьте, что приложение запущено, и попробуйте снова'
+            : error.message || 'Сервер недоступен');
     } finally {
         setLoading(false);
     }
@@ -93,6 +95,12 @@ function isSameCalculation(left, right) {
     return left.expression === right.expression && left.result === right.result;
 }
 
+function formatExpressionForDisplay(expression) {
+    return expression
+        .replace(/ \* /g, ' × ')
+        .replace(/ \/ /g, ' ÷ ');
+}
+
 function renderHistory() {
     historyList.replaceChildren();
 
@@ -111,7 +119,7 @@ function renderHistory() {
 
         expression.className = 'history-expression';
         result.className = 'history-result';
-        expression.textContent = calculation.expression;
+        expression.textContent = formatExpressionForDisplay(calculation.expression);
         result.textContent = `= ${calculation.result}`;
 
         item.append(expression, result);
@@ -122,7 +130,12 @@ function renderHistory() {
 function loadHistory() {
     try {
         const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
-        return Array.isArray(saved) ? saved.slice(0, 6) : [];
+        if (!Array.isArray(saved)) {
+            return [];
+        }
+        return saved
+            .filter((item) => item && typeof item.expression === 'string' && typeof item.result === 'string')
+            .slice(0, 6);
     } catch {
         return [];
     }

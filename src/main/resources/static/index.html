@@ -39,7 +39,8 @@
                     <label class="input-field" for="num1">
                         <span>Первое число</span>
                         <input id="num1" name="num1" type="text" inputmode="text"
-                               placeholder="42 или XIV" autocomplete="off" required>
+                               placeholder="42 или XIV" autocomplete="off" required
+                               aria-describedby="input-help">
                     </label>
 
                     <fieldset class="operation-picker">
@@ -65,9 +66,15 @@
                     <label class="input-field" for="num2">
                         <span>Второе число</span>
                         <input id="num2" name="num2" type="text" inputmode="text"
-                               placeholder="8 или VIII" autocomplete="off" required>
+                               placeholder="8 или VIII" autocomplete="off" required
+                               aria-describedby="input-help">
                     </label>
                 </div>
+
+                <p class="input-hint" id="input-help">
+                    Используйте одну систему счисления в выражении: арабские цифры или
+                    римские символы I, V, X, L, C, D, M.
+                </p>
 
                 <button class="calculate-button" type="submit">
                     <span>Вычислить</span>
@@ -86,13 +93,27 @@
 
         <aside class="side-panel" aria-labelledby="examples-title">
             <section class="examples-card">
-                <span class="section-label">Примеры</span>
-                <h2 id="examples-title">Попробуйте готовые выражения</h2>
-                <div class="example-buttons">
-                    <button type="button" data-example="42|+|8">42 + 8</button>
-                    <button type="button" data-example="XIV|+|V">XIV + V</button>
-                    <button type="button" data-example="MCMXCIV|-|CDXLIV">MCMXCIV − CDXLIV</button>
-                    <button type="button" data-example="144|/|12">144 ÷ 12</button>
+                <span class="section-label">Демонстрация</span>
+                <h2 id="examples-title">Сценарии для проверки</h2>
+                <div class="example-groups">
+                    <section class="example-group" aria-labelledby="valid-examples-title">
+                        <h3 id="valid-examples-title">Корректные вычисления</h3>
+                        <div class="example-buttons">
+                            <button type="button" data-example="42|+|8">42 + 8</button>
+                            <button type="button" data-example="XIV|+|V">XIV + V</button>
+                            <button type="button" data-example="MCMXCIV|-|CDXLIV">MCMXCIV − CDXLIV</button>
+                            <button type="button" data-example="144|/|12">144 ÷ 12</button>
+                        </div>
+                    </section>
+
+                    <section class="example-group error-examples" aria-labelledby="error-examples-title">
+                        <h3 id="error-examples-title">Контрольные ошибки</h3>
+                        <div class="example-buttons">
+                            <button type="button" data-example="X|+|2">X + 2 · смешение систем</button>
+                            <button type="button" data-example="IIII|+|I">IIII + I · неканоническая запись</button>
+                            <button type="button" data-example="10|/|0">10 ÷ 0 · деление на ноль</button>
+                        </div>
+                    </section>
                 </div>
             </section>
 

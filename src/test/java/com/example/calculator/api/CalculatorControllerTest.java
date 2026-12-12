@@ -74,6 +74,25 @@ class CalculatorControllerTest {
     }
 
     @Test
+    void returnsPlainTextErrorWhenLegacyParametersAreMissing() throws Exception {
+        mockMvc.perform(get("/calculate")
+                        .param("num1", "10")
+                        .param("op", "-"))
+                .andExpect(status().isOk())
+                .andExpect(content().string("Ошибка: Неверные параметры запроса"));
+    }
+
+    @Test
+    void returnsPlainTextErrorWhenLegacyParametersAreBlank() throws Exception {
+        mockMvc.perform(get("/calculate")
+                        .param("num1", "")
+                        .param("op", "-")
+                        .param("num2", "4"))
+                .andExpect(status().isOk())
+                .andExpect(content().string("Ошибка: Неверные параметры запроса"));
+    }
+
+    @Test
     void servesWebInterface() throws Exception {
         mockMvc.perform(get("/"))
                 .andExpect(status().isOk())
@@ -82,5 +101,15 @@ class CalculatorControllerTest {
         mockMvc.perform(get("/index.html"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Калькулятор арабских и римских чисел")));
+    }
+
+    @Test
+    void servesTeacherDemoControlsInWebInterface() throws Exception {
+        mockMvc.perform(get("/index.html"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Контрольные ошибки")))
+                .andExpect(content().string(containsString("data-example=\"X|+|2\"")))
+                .andExpect(content().string(containsString("data-example=\"IIII|+|I\"")))
+                .andExpect(content().string(containsString("data-example=\"10|/|0\"")));
     }
 }
